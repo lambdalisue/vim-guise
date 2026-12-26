@@ -652,6 +652,9 @@ function! s:check(rc, ...) abort
   try
     if has('nvim')
       silent checkhealth guise
+      " Neovim 0.13 and later fill the report after the command returns. The
+      " filetype is set once the report is complete.
+      call assert_equal(0, wait(30000, { -> &filetype ==# 'checkhealth' }))
       let report = join(getline(1, '$'), "\n")
       bwipeout!
       return report
