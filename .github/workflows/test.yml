@@ -21,6 +21,7 @@ on:
       - "**/*.py"
       - ".github/workflows/test.yml"
       - "Makefile"
+  workflow_dispatch:
 
 defaults:
   run:
@@ -31,9 +32,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner:
-          - ubuntu-latest
-          - macos-latest
+        # macOS runners are scarce, so macOS runs only when started by hand.
+        runner: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
